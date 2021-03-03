@@ -68,6 +68,6 @@ takes 9 arguments; **void** function that fills a **pointer** to 2 **doubles** c
 ### solve_gradcirc(): 
 takes 9 arguments; **void** function that fills a *pointer* to a **double** corresponding to the gradient of the circumference (sum of chords).
 ### solve_gradtangent(): 
-takes 11 arguments; **void** function that fills a *pointer* to pointers to *doubles* corresponding to the gradient of Σ (quantity related to tangent map.
+takes 11 arguments; **void** function that fills a **pointer to pointers** to **doubles** corresponding to the gradient of Σ (quantity related to tangent map.
 ### solve_gradRes(): 
-takes 9 arguments; **void** function that fills a *pointer* to a *double* corresponding to the gradient of the residue. 
+takes 9 arguments; **void** function that fills a **pointer** to a **double** corresponding to the gradient of the residue. 
