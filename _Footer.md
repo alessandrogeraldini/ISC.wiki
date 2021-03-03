@@ -39,7 +39,7 @@ contains several functions used to solve for periodic magnetic field lines, tang
 ### rho(...): 
 takes 3 arguments including the fixed point index; returns an **integer** corresponding to the reordered fixed point index.
 ### inverserho(...): 
-takes 3 arguments including the reordered fixed point index; returns an *integer* corresponding to the fixed point index.
+takes 3 arguments including the reordered fixed point index; returns an **integer** corresponding to the fixed point index.
 
 ### printstructposition(...)}: 
 takes 2 arguments including a string and the structure of type position; void function that prints the name of the structure and its elements.
@@ -49,24 +49,25 @@ takes 2 arguments including a string and the structure of type field; void funct
 takes 5 arguments including field parameters and island center guess; returns the structure type position containing the magnetic axis. _This function has become redundant and may be eliminated_.
 ### solve_magneticaxis_save(...): 
 takes 6 arguments including field parameters and island center guess; **void** function which stores the magnetic axis position and tangent map in a pointer to structures of type position, and the magnetic field and its first and second poloidal derivatives on the magnetic axis in a pointer to structures of type field.
+
 ### extsolve_periodicfieldline(...): 
-takes 12 arguments including field parameters and a guess for the periodic field line position; returns an *integer* which is 0 if the periodic field line has been found successfully and 1 otherwise, and assigns several values, containing information about the periodic magnetic field line and the associated island chain, to pointers that are passed to this function. The pointer to structures of type *ext_position* contains all the information about the periodic field line (positions, tangent maps, residue, width) at each iterate.
+takes 12 arguments including field parameters and a guess for the periodic field line position; returns an **integer** which is 0 if the periodic field line has been found successfully and 1 otherwise, and assigns several values, containing information about the periodic magnetic field line and the associated island chain, to pointers that are passed to this function. The pointer to structures of type **ext_position** contains all the information about the periodic field line (positions, tangent maps, residue, width) at each iterate.
 
 ### solve_lambda_circ(...): 
-takes 4 arguments including the structure of type *ext_position*; returns a structure of type *position* containing the initial value of the adjoint variable corresponding to the circumference (sum of chords).
+takes 4 arguments including the structure of type **ext_position**; returns a structure of type **position** containing the initial value of the adjoint variable corresponding to the circumference (sum of chords).
 ### solve_mu_tangent(...): 
-takes 5 arguments including the structure of type *ext_position*; returns a pointer to pointers to structures of type *position* containing the values of the adjoint variable $\mu$ of the quantity Σ (related to the tangent map) corresponding to the kth iterate (out of L) and the Qth turn around the periodic field line (out of Q_0); returns 
+takes 5 arguments including the structure of type **ext_position**; returns a pointer to pointers to structures of type *position* containing the values of the adjoint variable $\mu$ of the quantity Σ (related to the tangent map) corresponding to the kth iterate (out of L) and the Qth turn around the periodic field line (out of Q_0); returns 
 ### solve_lambda_tangent(...): 
-takes 7 arguments including the structure of type *ext_position* and the structure of type *position* containing the adjoint variable of the circumference; returns a pointer to pointers to structures of type position containing the values of the adjoint variable *λ*_k,Q of the quantity Σ (related to the tangent map) corresponding to the kth iterate (out of L) and the Qth turn around the periodic field line (out of Q_0).
+takes 7 arguments including the structure of type *ext_position* and the structure of type **position** containing the adjoint variable of the circumference; returns a pointer to pointers to structures of type position containing the values of the adjoint variable **λ**_k,Q of the quantity Σ (related to the tangent map) corresponding to the kth iterate (out of L) and the Qth turn around the periodic field line (out of Q_0).
 ### solve_lambda_Res(...): 
-takes 6 arguments including the structure of type *position* and the structure of type *position* containing the adjoint variable of the circumference; *void* function that fills a pointer to pointers to structures of type position containing the values of the adjoint variable λ_R of the residue of the fixed point.
+takes 6 arguments including the structure of type *position* and the structure of type **position** containing the adjoint variable of the circumference; **void** function that fills a pointer to pointers to structures of type position containing the values of the adjoint variable λ_R of the residue of the fixed point.
 ### solve_lambdaXp(...): 
 takes 6 arguments
 ### solve_gradXp(...): 
-takes 9 arguments; *void* function that fills a *pointer* to 2 *doubles* corresponding to the gradient of the fixed point position.
+takes 9 arguments; **void** function that fills a **pointer** to 2 **doubles** corresponding to the gradient of the fixed point position.
 ### solve_gradcirc(...): 
-takes 9 arguments; *void* function that fills a *pointer* to a *double* corresponding to the gradient of the circumference (sum of chords).
+takes 9 arguments; **void** function that fills a *pointer* to a **double** corresponding to the gradient of the circumference (sum of chords).
 ### solve_gradtangent(...): 
-takes 11 arguments; *void* function that fills a *pointer* to pointers to *doubles* corresponding to the gradient of Σ (quantity related to tangent map.
+takes 11 arguments; **void** function that fills a *pointer* to pointers to *doubles* corresponding to the gradient of Σ (quantity related to tangent map.
 ### solve_gradRes(...): 
 takes 9 arguments; **void** function that fills a *pointer* to a *double* corresponding to the gradient of the residue. 
