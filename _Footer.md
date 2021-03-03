@@ -58,7 +58,7 @@ takes 4 arguments including the structure of type **ext_position**; returns a st
 ### solve_mu_tangent(): 
 takes 5 arguments including the structure of type **ext_position**; returns a pointer to pointers to structures of type *position* containing the values of the adjoint variable $\mu$ of the quantity Σ (related to the tangent map) corresponding to the kth iterate (out of L) and the Qth turn around the periodic field line (out of Q_0); returns 
 ### solve_lambda_tangent(): 
-takes 7 arguments including the structure of type *ext_position* and the structure of type **position** containing the adjoint variable of the circumference; returns a pointer to pointers to structures of type position containing the values of the adjoint variable **λ**_k,Q of the quantity Σ (related to the tangent map) corresponding to the kth iterate (out of L) and the Qth turn around the periodic field line (out of Q_0).
+takes 7 arguments including the structure of type **ext_position** and the structure of type **position** containing the adjoint variable of the circumference; returns a pointer to pointers to structures of type position containing the values of the adjoint variable **λ**_k,Q of the quantity Σ (related to the tangent map) corresponding to the kth iterate (out of L) and the Qth turn around the periodic field line (out of Q_0).
 ### solve_lambda_Res(): 
 takes 6 arguments including the structure of type *position* and the structure of type **position** containing the adjoint variable of the circumference; **void** function that fills a pointer to pointers to structures of type position containing the values of the adjoint variable λ_R of the residue of the fixed point.
 ### solve_lambdaXp(): 
@@ -66,7 +66,7 @@ takes 6 arguments
 ### solve_gradXp(): 
 takes 9 arguments; **void** function that fills a **pointer** to 2 **doubles** corresponding to the gradient of the fixed point position.
 ### solve_gradcirc(): 
-takes 9 arguments; **void** function that fills a *pointer* to a **double** corresponding to the gradient of the circumference (sum of chords).
+takes 9 arguments; **void** function that fills a **pointer** to a **double** corresponding to the gradient of the circumference (sum of chords).
 ### solve_gradtangent(): 
 takes 11 arguments; **void** function that fills a **pointer to pointers** to **doubles** corresponding to the gradient of Σ (quantity related to tangent map.
 ### solve_gradRes(): 
