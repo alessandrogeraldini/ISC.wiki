@@ -60,7 +60,7 @@ takes 5 arguments including the structure of type **ext_position**; returns a po
 ### solve_lambda_tangent(): 
 takes 7 arguments including the structure of type **ext_position** and the structure of type **position** containing the adjoint variable of the circumference; returns a pointer to pointers to structures of type position containing the values of the adjoint variable **λ**_k,Q of the quantity Σ (related to the tangent map) corresponding to the kth iterate (out of L) and the Qth turn around the periodic field line (out of Q_0).
 ### solve_lambda_Res(): 
-takes 6 arguments including the structure of type *position* and the structure of type **position** containing the adjoint variable of the circumference; **void** function that fills a pointer to pointers to structures of type position containing the values of the adjoint variable λ_R of the residue of the fixed point.
+takes 6 arguments including the structure of type **position** and the structure of type **position** containing the adjoint variable of the circumference; **void** function that fills a pointer to pointers to structures of type position containing the values of the adjoint variable λ_R of the residue of the fixed point.
 ### solve_lambdaXp(): 
 takes 6 arguments
 ### solve_gradXp(): 
