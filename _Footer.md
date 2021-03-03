@@ -143,7 +143,7 @@ takes 2 arguments; returns a **pointer** to two **doubles** which is the product
 ### symmeigs(): 
 takes 4 arguments; **void** function that calculates the symmetrized eigenvectors and eigenvalues of the matrix in the argument.
 ### inner(): 
-takes 3 arguments; returns a **double** which is the inner product **v**_1 \cdot M **v**_2 of the 2 vectors $$v**_1 and **v**_2 and the matrix M.
+takes 3 arguments; returns a **double** which is the inner product **v**_1 \cdot M **v**_2 of the 2 vectors **v**_1 and **v**_2 and the matrix M.
 
 ## magfield_Dommaschk.c: 
 contains functions that compute the magnetic field from Dommaschk potential. This script is currently redundant, although the equations contained within are correct.
