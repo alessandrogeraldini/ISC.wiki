@@ -26,7 +26,7 @@ takes 9 arguments, three of which specify the position at which the magnetic fie
 ### **shapeBcoil()**: 
 takes 3 arguments, 2 specify the position at which the magnetic field is evaluated (one is a 2-vector) and the remaining one specifies the position coordinates of the coil segment with respect to which the shape gradient of the magnetic field is evaluated; returns a **pointer** to three structures of type **field** containing the shape gradient of the magnetic field at the given position with respect to the three coordinates of the given coil segment.
 ### **gradBheli()**:
-takes 5 arguments, two specify the position at which the magnetic field is to be evaluated (one is a 2-vector), and the remaining 3 contains the magnetic field parameters; returns a *pointer* to x structures of type **field** containing the gradient of the magnetic field and its first poloidal derivative with respect to the $x$ parameters of the helical coil configuration.
+takes 5 arguments, two specify the position at which the magnetic field is to be evaluated (one is a 2-vector), and the remaining 3 contains the magnetic field parameters; returns a *pointer* to x structures of type **field** containing the gradient of the magnetic field and its first poloidal derivative with respect to the x parameters of the helical coil configuration.
 ### **gradBfield()**: 
 takes 5 arguments, two specify the position at which the magnetic field is to be evaluated (one is a 2-vector), and the other three contain the magnetic field parameters; returns a **pointer** to x structures of type **field** containing the gradient of the magnetic field and its first poloidal derivative with respect to the x parameters of the specified magnetic field type. It calls the functions **gradBReim()** and **shapeBcoil()** and  **gradBheli()**  if the magnetic field type is **Reim** or **coil**  or **heli** respectively.
 
@@ -56,7 +56,7 @@ takes 12 arguments including field parameters and a guess for the periodic field
 ### solve_lambda_circ(): 
 takes 4 arguments including the structure of type **ext_position**; returns a structure of type **position** containing the initial value of the adjoint variable corresponding to the circumference (sum of chords).
 ### solve_mu_tangent(): 
-takes 5 arguments including the structure of type **ext_position**; returns a pointer to pointers to structures of type *position* containing the values of the adjoint variable $\mu$ of the quantity Σ (related to the tangent map) corresponding to the kth iterate (out of L) and the Qth turn around the periodic field line (out of Q_0); returns 
+takes 5 arguments including the structure of type **ext_position**; returns a pointer to pointers to structures of type *position* containing the values of the adjoint variable μ of the quantity Σ (related to the tangent map) corresponding to the kth iterate (out of L) and the Qth turn around the periodic field line (out of Q_0); returns 
 ### solve_lambda_tangent(): 
 takes 7 arguments including the structure of type **ext_position** and the structure of type **position** containing the adjoint variable of the circumference; returns a pointer to pointers to structures of type position containing the values of the adjoint variable **λ**_k,Q of the quantity Σ (related to the tangent map) corresponding to the kth iterate (out of L) and the Qth turn around the periodic field line (out of Q_0).
 ### solve_lambda_Res(): 
@@ -90,9 +90,9 @@ takes 5 arguments, the magnetic field value and position, the adjoint variable *
 ### derivative_lambdamu(): 
 takes 3 arguments, the magnetic field value and position, the adjoint variable **λ**_Σ, the adjoint variable **μ**_Σ and **s**_perp; returns a **structure** of type **position** containing the right hand side of the equation of motion of the adjoint equation of **λ**_Σ.
 ### derivative_gradcirc(): 
-takes 5 arguments, the magnetic field value/derivatives and position/tangent map, the gradient of the magnetic field value/derivative, the adjoint variable $\lambda_C$ and the number $x$ of parameters with respect to which the gradient is taken; returns a **pointer** to $x$ **doubles** containing the right hand side of the equation for the gradient of the circumference with respect to the $x$ parameters.
+takes 5 arguments, the magnetic field value/derivatives and position/tangent map, the gradient of the magnetic field value/derivative, the adjoint variable λ_C and the number x of parameters with respect to which the gradient is taken; returns a **pointer** to x **doubles** containing the right hand side of the equation for the gradient of the circumference with respect to the x parameters.
 ### derivative_gradXp(): 
-takes 5 arguments, the magnetic field value/derivatives and position/tangent map, the gradient of the magnetic field value/derivative, the adjoint variable $\lambda_C$ and the number $x$ of parameters with respect to which the gradient is taken; returns a **pointer** to x **doubles** containing the right hand side of the equation for the gradient of the circumference with respect to the x parameters.
+takes 5 arguments, the magnetic field value/derivatives and position/tangent map, the gradient of the magnetic field value/derivative, the adjoint variable λ_C and the number x of parameters with respect to which the gradient is taken; returns a **pointer** to x **doubles** containing the right hand side of the equation for the gradient of the circumference with respect to the x parameters.
 ### derivative_gradtangent(): 
 takes 7 arguments, the magnetic field value/derivatives and position/tangent map, the gradient of the magnetic field value/derivative, the adjoint variable **λ**_C and the number x of parameters with respect to which the gradient is taken; returns a **pointer** to x **doubles** containing the right hand side of the equation for the gradient of the circumference with respect to the x parameters.
 ### derivative_gradRes(): 
@@ -116,7 +116,8 @@ takes 9 arguments.
 ### RK4step_gradXp(): 
 takes 9 arguments.
 
-## iota\_Poincare.c: contains **iotaprofile()** function that calculates the iota profile and the Poincaré plot.
+## iota\_Poincare.c: 
+contains **iotaprofile()** function that calculates the iota profile and the Poincaré plot.
 
 ## linalg2x2.c: 
 contains functions that perform a Runge Kutta step forward in the equations of findcentre.c:
@@ -142,7 +143,7 @@ takes 2 arguments; returns a **pointer** to two **doubles** which is the product
 ### symmeigs(): 
 takes 4 arguments; **void** function that calculates the symmetrized eigenvectors and eigenvalues of the matrix in the argument.
 ### inner(): 
-takes 3 arguments; returns a **double** which is the inner product **v**_1 \cdot M **v**_2 of the 2 vectors $\vec v_1$ and **v**_2 and the matrix M.
+takes 3 arguments; returns a **double** which is the inner product **v**_1 \cdot M **v**_2 of the 2 vectors $$v**_1 and **v**_2 and the matrix M.
 
 ## magfield_Dommaschk.c: 
 contains functions that compute the magnetic field from Dommaschk potential. This script is currently redundant, although the equations contained within are correct.
