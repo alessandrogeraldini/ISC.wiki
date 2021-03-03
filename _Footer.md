@@ -11,63 +11,63 @@ function for optimizing a magnetic configuration and its islands. At the moment 
 ## magfield.c 
 several functions are included here:
 
-### fetchparams(...): 
+### fetchparams(): 
 takes no arguments; returns a structure of type **fieldparams** containing all the  information necessary to evaluate the magnetic field. Currenly three magnetic field types are treated: **Reim, heli, coil** which stand for Reiman, helical, coils.
-### BReim(...): 
+### BReim(): 
 takes 9 arguments, three of which specify the position at which the magnetic field is evaluated and the rest specify the parameters of the magnetic field of type  **Reim**; returns a structure of type **field** containing the magnetic field, its first and second derivatives in the poloidal plane.
-### Bcoil(...): 
+### Bcoil(): 
 takes 6 arguments, 3 specify the position at which the magnetic field is evaluated and the remaining 3 specify the coils producing the magnetic field of type **coil**; returns a structure of type **field** containing the magnetic field, its first and second derivatives in the poloidal plane specified by the toroidal angle.
-### **delta(...)**: 
+### **delta()**: 
 takes 1 argument; returns 1.0 if the argument is the integer 0. It's not an entirely necessary function, the lines of code where it is used could be replaced by something which does not make use of this function (which I might do).
-### **Bfield(...)**: 
-takes 3 arguments, two specify the position at which the magnetic field is to be evaluated (one is a 2-vector), and the other one contains the structure of type **fieldparams** containing all the information necessary to evaluate the magnetic field; returns a structure of type **field** containing the magnetic field, its first and second derivatives in the poloidal plane specified by the toroidal angle. It calls the functions **BReim(...)** and **Bcoil(...)** if the magnetic field type is **Reim** or **coil** respectively. The evaluation of the magnetic field for type **heli** is carried out in this function directly, although this can (and I originally intended to) make this into a separate function as well to be called here.
-### **gradBReim(...)**:
+### **Bfield()**: 
+takes 3 arguments, two specify the position at which the magnetic field is to be evaluated (one is a 2-vector), and the other one contains the structure of type **fieldparams** containing all the information necessary to evaluate the magnetic field; returns a structure of type **field** containing the magnetic field, its first and second derivatives in the poloidal plane specified by the toroidal angle. It calls the functions **BReim()** and **Bcoil(...)** if the magnetic field type is **Reim** or **coil** respectively. The evaluation of the magnetic field for type **heli** is carried out in this function directly, although this can (and I originally intended to) make this into a separate function as well to be called here.
+### **gradBReim()**:
 takes 9 arguments, three of which specify the position at which the magnetic field is evaluated and the rest specify the parameters of the magnetic field of type  **Reim**; returns a **pointer** to x structures of type **field** containing the gradients, with respect to the x parameters of the magnetic field, of the magnetic field and its first derivative in the poloidal plane.
-### **shapeBcoil(...)**: 
+### **shapeBcoil()**: 
 takes 3 arguments, 2 specify the position at which the magnetic field is evaluated (one is a 2-vector) and the remaining one specifies the position coordinates of the coil segment with respect to which the shape gradient of the magnetic field is evaluated; returns a **pointer** to three structures of type **field** containing the shape gradient of the magnetic field at the given position with respect to the three coordinates of the given coil segment.
-### **gradBheli(...)**:
+### **gradBheli()**:
 takes 5 arguments, two specify the position at which the magnetic field is to be evaluated (one is a 2-vector), and the remaining 3 contains the magnetic field parameters; returns a *pointer* to x structures of type **field** containing the gradient of the magnetic field and its first poloidal derivative with respect to the $x$ parameters of the helical coil configuration.
-### **gradBfield(...)**: 
-takes 5 arguments, two specify the position at which the magnetic field is to be evaluated (one is a 2-vector), and the other three contain the magnetic field parameters; returns a **pointer** to x structures of type **field** containing the gradient of the magnetic field and its first poloidal derivative with respect to the x parameters of the specified magnetic field type. It calls the functions **gradBReim(...)** and **shapeBcoil(...)** and  **gradBheli(...)**  if the magnetic field type is **Reim** or **coil**  or **heli** respectively.
+### **gradBfield()**: 
+takes 5 arguments, two specify the position at which the magnetic field is to be evaluated (one is a 2-vector), and the other three contain the magnetic field parameters; returns a **pointer** to x structures of type **field** containing the gradient of the magnetic field and its first poloidal derivative with respect to the x parameters of the specified magnetic field type. It calls the functions **gradBReim()** and **shapeBcoil()** and  **gradBheli()**  if the magnetic field type is **Reim** or **coil**  or **heli** respectively.
 
 ## linetodata.c:
-linetodata(...) takes two arguments, a string containing the line of a file, and a pointer to an integer; returns a **pointer** to an array of **doubles**, obtained from the string.
+linetodata() takes two arguments, a string containing the line of a file, and a pointer to an integer; returns a **pointer** to an array of **doubles**, obtained from the string.
 
 ## findcentre.c: 
 contains several functions used to solve for periodic magnetic field lines, tangent maps and adjoint variables:
 
-### rho(...): 
+### rho(): 
 takes 3 arguments including the fixed point index; returns an **integer** corresponding to the reordered fixed point index.
-### inverserho(...): 
+### inverserho(): 
 takes 3 arguments including the reordered fixed point index; returns an **integer** corresponding to the fixed point index.
 
-### printstructposition(...)}: 
+### printstructposition()}: 
 takes 2 arguments including a string and the structure of type position; void function that prints the name of the structure and its elements.
-### printstructfield(...): 
+### printstructfield(): 
 takes 2 arguments including a string and the structure of type field; void function that prints the name of the structure and its elements.
-### solve_magneticaxis(...): 
+### solve_magneticaxis(): 
 takes 5 arguments including field parameters and island center guess; returns the structure type position containing the magnetic axis. _This function has become redundant and may be eliminated_.
-### solve_magneticaxis_save(...): 
+### solve_magneticaxis_save(): 
 takes 6 arguments including field parameters and island center guess; **void** function which stores the magnetic axis position and tangent map in a pointer to structures of type position, and the magnetic field and its first and second poloidal derivatives on the magnetic axis in a pointer to structures of type field.
 
-### extsolve_periodicfieldline(...): 
+### extsolve_periodicfieldline(): 
 takes 12 arguments including field parameters and a guess for the periodic field line position; returns an **integer** which is 0 if the periodic field line has been found successfully and 1 otherwise, and assigns several values, containing information about the periodic magnetic field line and the associated island chain, to pointers that are passed to this function. The pointer to structures of type **ext_position** contains all the information about the periodic field line (positions, tangent maps, residue, width) at each iterate.
 
-### solve_lambda_circ(...): 
+### solve_lambda_circ(): 
 takes 4 arguments including the structure of type **ext_position**; returns a structure of type **position** containing the initial value of the adjoint variable corresponding to the circumference (sum of chords).
-### solve_mu_tangent(...): 
+### solve_mu_tangent(): 
 takes 5 arguments including the structure of type **ext_position**; returns a pointer to pointers to structures of type *position* containing the values of the adjoint variable $\mu$ of the quantity Σ (related to the tangent map) corresponding to the kth iterate (out of L) and the Qth turn around the periodic field line (out of Q_0); returns 
-### solve_lambda_tangent(...): 
+### solve_lambda_tangent(): 
 takes 7 arguments including the structure of type *ext_position* and the structure of type **position** containing the adjoint variable of the circumference; returns a pointer to pointers to structures of type position containing the values of the adjoint variable **λ**_k,Q of the quantity Σ (related to the tangent map) corresponding to the kth iterate (out of L) and the Qth turn around the periodic field line (out of Q_0).
-### solve_lambda_Res(...): 
+### solve_lambda_Res(): 
 takes 6 arguments including the structure of type *position* and the structure of type **position** containing the adjoint variable of the circumference; **void** function that fills a pointer to pointers to structures of type position containing the values of the adjoint variable λ_R of the residue of the fixed point.
-### solve_lambdaXp(...): 
+### solve_lambdaXp(): 
 takes 6 arguments
-### solve_gradXp(...): 
+### solve_gradXp(): 
 takes 9 arguments; **void** function that fills a **pointer** to 2 **doubles** corresponding to the gradient of the fixed point position.
-### solve_gradcirc(...): 
+### solve_gradcirc(): 
 takes 9 arguments; **void** function that fills a *pointer* to a **double** corresponding to the gradient of the circumference (sum of chords).
-### solve_gradtangent(...): 
+### solve_gradtangent(): 
 takes 11 arguments; **void** function that fills a *pointer* to pointers to *doubles* corresponding to the gradient of Σ (quantity related to tangent map.
-### solve_gradRes(...): 
+### solve_gradRes(): 
 takes 9 arguments; **void** function that fills a *pointer* to a *double* corresponding to the gradient of the residue. 
