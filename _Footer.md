@@ -30,14 +30,15 @@ takes 5 arguments, two specify the position at which the magnetic field is to be
 ### **gradBfield(...)**: 
 takes 5 arguments, two specify the position at which the magnetic field is to be evaluated (one is a 2-vector), and the other three contain the magnetic field parameters; returns a **pointer** to x structures of type **field** containing the gradient of the magnetic field and its first poloidal derivative with respect to the x parameters of the specified magnetic field type. It calls the functions **gradBReim(...)** and **shapeBcoil(...)** and  **gradBheli(...)**  if the magnetic field type is **Reim** or **coil**  or **heli** respectively.
 
-### linetodata.c:
-\textbf{linetodata(\dots)} takes two arguments, a string containing the line of a file, and a pointer to an integer; returns a \textbf{pointer} to an array of \textbf{doubles}, obtained from the string.
-### \textbf{findcentre.c}: 
+## linetodata.c:
+linetodata(...) takes two arguments, a string containing the line of a file, and a pointer to an integer; returns a **pointer** to an array of **doubles**, obtained from the string.
+
+## findcentre.c: 
 contains several functions used to solve for periodic magnetic field lines, tangent maps and adjoint variables:
-\begin{itemize}
-### \textbf{rho(\ldots)}: 
-takes 3 arguments including the fixed point index; returns an \textbf{integer} corresponding to the reordered fixed point index.
-### \textbf{inverserho(\ldots)}: 
+
+### rho(...): 
+takes 3 arguments including the fixed point index; returns an **integer** corresponding to the reordered fixed point index.
+### inverserho(...): 
 takes 3 arguments including the reordered fixed point index; returns an \textbf{integer} corresponding to the fixed point index.
 ### \textbf{printstructposition(\ldots)}: 
 takes 2 arguments including a string and the structure of type position; void function that prints the name of the structure and its elements.
