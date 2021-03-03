@@ -71,3 +71,62 @@ takes 9 arguments; **void** function that fills a **pointer** to a **double** co
 takes 11 arguments; **void** function that fills a **pointer to pointers** to **doubles** corresponding to the gradient of Σ (quantity related to tangent map.
 ### solve_gradRes(): 
 takes 9 arguments; **void** function that fills a **pointer** to a **double** corresponding to the gradient of the residue. 
+
+## RungeKutta.c: 
+contains functions that perform a Runge Kutta step forward in the equations of findcentre.c:
+
+### addstructs(): 
+takes 4 arguments, two structures of type position and two doubles; returns a **{structure** of type **position** containing the sum of the structures weighted by the two numbers.
+### addstructsreassign(): 
+takes 5 arguments, two structures of type position and two doubles; **void** function which changes one of the arguments (which one is specified by the 5th argument) to the sum of the structures weighted by the two numbers in the argument.
+### derivative_center(): 
+takes 2 arguments, the magnetic field value and position; returns a **structure** of type **position** containing the right hand side of the equation of motion of the periodic field line position and tangent map.
+### derivative\_center(): 
+takes 3 arguments, the magnetic field value and position, and the displacement vector **s**_perp from the periodic field line; returns a **structure** of type **position** containing the right hand side of the equation of motion of the displacement from the periodic field line position.
+### derivative\_lambdacirc\_mutangent(): 
+takes 3 arguments, the magnetic field value and position, and either the adjoint variable **λ**_C or the adjoint variable **μ**_Σ from the periodic field line; returns a **structure** of type **position** containing the right hand side of the equation of motion of the displacement from the periodic field line position.
+### derivative_lambdatangent(): 
+takes 5 arguments, the magnetic field value and position, the adjoint variable **λ**_Σ, the adjoint variable **μ**_Σ and **s**_perp; returns a **structure** of type **position** containing the right hand side of the equation of motion of the adjoint equation of **λ**_Σ.
+### derivative_lambdamu(): 
+takes 3 arguments, the magnetic field value and position, the adjoint variable **λ**_Σ, the adjoint variable **μ**_Σ and **s**_perp; returns a **structure** of type **position** containing the right hand side of the equation of motion of the adjoint equation of **λ**_Σ.
+### derivative_gradcirc(): 
+takes 5 arguments, the magnetic field value/derivatives and position/tangent map, the gradient of the magnetic field value/derivative, the adjoint variable $\lambda_C$ and the number $x$ of parameters with respect to which the gradient is taken; returns a \textbf{pointer} to $x$ \textbf{doubles} containing the right hand side of the equation for the gradient of the circumference with respect to the $x$ parameters.
+### derivative_gradXp(): 
+takes 5 arguments, the magnetic field value/derivatives and position/tangent map, the gradient of the magnetic field value/derivative, the adjoint variable $\lambda_C$ and the number $x$ of parameters with respect to which the gradient is taken; returns a \textbf{pointer} to $x$ \textbf{doubles} containing the right hand side of the equation for the gradient of the circumference with respect to the $x$ parameters.
+### derivative_gradtangent(): 
+takes 7 arguments, the magnetic field value/derivatives and position/tangent map, the gradient of the magnetic field value/derivative, the adjoint variable **λ**_C and the number x of parameters with respect to which the gradient is taken; returns a **pointer** to x **doubles** containing the right hand side of the equation for the gradient of the circumference with respect to the x parameters.
+### derivative_gradRes(): 
+takes 5 arguments, the magnetic field value/derivatives and position/tangent map, the gradient of the magnetic field value/derivative, the adjoint variable **λ**_C and the number x of parameters with respect to which the gradient is taken; returns a **pointe** to x **doubles** containing the right hand side of the equation for the gradient of the circumference with respect to the x parameters.
+### RK4step(): 
+takes 5 arguments; **void** function which updates the position and tangent map along a field line.
+### RK4stepsave(): takes 6 arguments; same as above but saves the position and tangent map, as well as the field values and derivatives, along the periodic magnetic field.
+### RK4step_withsavedB(): takes 4 arguments.
+### RK4step_lambdacirc\_mutangent(): takes 5 arguments.
+### RK4step_lambdatangent(\ldots): takes 7 arguments.
+### RK4step_lambdaRes(): takes 6 arguments.
+### RK4step_gradcirc(): takes 6 arguments.
+### RK4step_gradRes(): takes 9 arguments.
+### RK4step_gradXp(): takes 9 arguments.
+
+## iota\_Poincare.c: contains **iotaprofile()** function that calculates the iota profile and the Poincaré plot.
+
+## linalg2x2.c: 
+contains functions that perform a Runge Kutta step forward in the equations of findcentre.c:
+
+### printmat(): takes 4 arguments; **void** function printing a matrix. 
+### \textbf{linalg2x2(\ldots)}: takes 5 arguments; \textbf{void} function that calculates the determinant, trace, eigenvalues and eigenvectors.
+### \textbf{set\_identity(\ldots)}: takes no arguments; function returning a \textbf{pointer to pointers} to two \textbf{doubles} which is the identity matrix.
+###\textbf{set\_zeros(\ldots)}: takes no arguments; function returning a \textbf{pointer to pointers} to two \textbf{doubles} which is the zero matrix.
+### \textbf{invert2x2(\ldots)}: takes 2 arguments; function returning a \textbf{pointer to pointers} to two \textbf{doubles} which is the inverse of the matrix in the argument.
+### \textbf{adj2x2(\ldots)}: takes 2 argument; function returning a \textbf{pointer to pointers} to two \textbf{doubles} which is the adjoint of the matrix in the argument.
+### \textbf{multiply2x2(\ldots)}: 
+takes 3 arguments; returns a \textbf{pointer to pointers} to two \textbf{doubles} which is the product of two matrices in the arguments.
+### \textbf{multiply2x2reassign(\ldots)}: takes 3 arguments; \textbf{void} function which assigns to one of the arguments a \textbf{pointer to pointers} to two \textbf{doubles} which is the product of two matrices in the arguments.
+### \textbf{multiply(\ldots)}: 
+takes 2 arguments; returns a \textbf{pointer} to two \textbf{doubles} which is the product of the matrix and the vector in the arguments.
+### \textbf{symmeigs(\ldots)}: 
+takes 4 arguments; **void** function that calculates the symmetrized eigenvectors and eigenvalues of the matrix in the argument.
+### \textbf{inner(\ldots)}: 
+takes 3 arguments; returns a **double** which is the inner product **v**_1 \cdot M **v**_2 of the 2 vectors $\vec v_1$ and **v**_2 and the matrix M.
+## magfield_Dommaschk.c: 
+contains functions that compute the magnetic field from Dommaschk potential. This script is currently redundant, although the equations contained within are correct.
