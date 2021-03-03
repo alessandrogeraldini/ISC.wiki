@@ -90,9 +90,9 @@ takes 5 arguments, the magnetic field value and position, the adjoint variable *
 ### derivative_lambdamu(): 
 takes 3 arguments, the magnetic field value and position, the adjoint variable **λ**_Σ, the adjoint variable **μ**_Σ and **s**_perp; returns a **structure** of type **position** containing the right hand side of the equation of motion of the adjoint equation of **λ**_Σ.
 ### derivative_gradcirc(): 
-takes 5 arguments, the magnetic field value/derivatives and position/tangent map, the gradient of the magnetic field value/derivative, the adjoint variable $\lambda_C$ and the number $x$ of parameters with respect to which the gradient is taken; returns a \textbf{pointer} to $x$ \textbf{doubles} containing the right hand side of the equation for the gradient of the circumference with respect to the $x$ parameters.
+takes 5 arguments, the magnetic field value/derivatives and position/tangent map, the gradient of the magnetic field value/derivative, the adjoint variable $\lambda_C$ and the number $x$ of parameters with respect to which the gradient is taken; returns a **pointer** to $x$ **doubles** containing the right hand side of the equation for the gradient of the circumference with respect to the $x$ parameters.
 ### derivative_gradXp(): 
-takes 5 arguments, the magnetic field value/derivatives and position/tangent map, the gradient of the magnetic field value/derivative, the adjoint variable $\lambda_C$ and the number $x$ of parameters with respect to which the gradient is taken; returns a \textbf{pointer} to $x$ \textbf{doubles} containing the right hand side of the equation for the gradient of the circumference with respect to the $x$ parameters.
+takes 5 arguments, the magnetic field value/derivatives and position/tangent map, the gradient of the magnetic field value/derivative, the adjoint variable $\lambda_C$ and the number $x$ of parameters with respect to which the gradient is taken; returns a **pointer** to x **doubles** containing the right hand side of the equation for the gradient of the circumference with respect to the x parameters.
 ### derivative_gradtangent(): 
 takes 7 arguments, the magnetic field value/derivatives and position/tangent map, the gradient of the magnetic field value/derivative, the adjoint variable **λ**_C and the number x of parameters with respect to which the gradient is taken; returns a **pointer** to x **doubles** containing the right hand side of the equation for the gradient of the circumference with respect to the x parameters.
 ### derivative_gradRes(): 
@@ -123,24 +123,25 @@ contains functions that perform a Runge Kutta step forward in the equations of f
 
 ### printmat(): 
 takes 4 arguments; **void** function printing a matrix. 
-### \textbf{linalg2x2(\ldots)}: 
-takes 5 arguments; \textbf{void} function that calculates the determinant, trace, eigenvalues and eigenvectors.
-### \textbf{set\_identity(\ldots)}: 
-takes no arguments; function returning a \textbf{pointer to pointers} to two \textbf{doubles} which is the identity matrix.
-###\textbf{set\_zeros(\ldots)}: 
-takes no arguments; function returning a \textbf{pointer to pointers} to two \textbf{doubles} which is the zero matrix.
-### \textbf{invert2x2(\ldots)}: 
-takes 2 arguments; function returning a \textbf{pointer to pointers} to two \textbf{doubles} which is the inverse of the matrix in the argument.
-### \textbf{adj2x2(\ldots)}: 
-takes 2 argument; function returning a \textbf{pointer to pointers} to two \textbf{doubles} which is the adjoint of the matrix in the argument.
-### \textbf{multiply2x2(\ldots)}: 
-takes 3 arguments; returns a \textbf{pointer to pointers} to two \textbf{doubles} which is the product of two matrices in the arguments.
-### \textbf{multiply2x2reassign(\ldots)}: takes 3 arguments; \textbf{void} function which assigns to one of the arguments a \textbf{pointer to pointers} to two \textbf{doubles} which is the product of two matrices in the arguments.
-### \textbf{multiply(\ldots)}: 
-takes 2 arguments; returns a \textbf{pointer} to two \textbf{doubles} which is the product of the matrix and the vector in the arguments.
-### \textbf{symmeigs(\ldots)}: 
+### linalg2x2(\ldots): 
+takes 5 arguments; **void** function that calculates the determinant, trace, eigenvalues and eigenvectors.
+### set\_identity(): 
+takes no arguments; function returning a **pointer to pointers** to two **doubles** which is the identity matrix.
+### set\_zeros(): 
+takes no arguments; function returning a **pointer to pointers** to two **doubles** which is the zero matrix.
+### invert2x2(): 
+takes 2 arguments; function returning a **pointer to pointers** to two **doubles** which is the inverse of the matrix in the argument.
+### adj2x2(): 
+takes 2 argument; function returning a **pointer to pointers** to two **doubles** which is the adjoint of the matrix in the argument.
+### multiply2x2(): 
+takes 3 arguments; returns a **pointer to pointers** to two **doubles** which is the product of two matrices in the arguments.
+### multiply2x2reassign(): 
+takes 3 arguments; **void** function which assigns to one of the arguments a **pointer to pointers** to two **doubles** which is the product of two matrices in the arguments.
+### multiply(): 
+takes 2 arguments; returns a **pointer** to two **doubles** which is the product of the matrix and the vector in the arguments.
+### symmeigs(): 
 takes 4 arguments; **void** function that calculates the symmetrized eigenvectors and eigenvalues of the matrix in the argument.
-### \textbf{inner(\ldots)}: 
+### inner(): 
 takes 3 arguments; returns a **double** which is the inner product **v**_1 \cdot M **v**_2 of the 2 vectors $\vec v_1$ and **v**_2 and the matrix M.
 
 ## magfield_Dommaschk.c: 
