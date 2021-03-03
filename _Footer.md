@@ -40,14 +40,15 @@ contains several functions used to solve for periodic magnetic field lines, tang
 takes 3 arguments including the fixed point index; returns an **integer** corresponding to the reordered fixed point index.
 ### inverserho(...): 
 takes 3 arguments including the reordered fixed point index; returns an \textbf{integer} corresponding to the fixed point index.
-### \textbf{printstructposition(\ldots)}: 
+
+### printstructposition(...)}: 
 takes 2 arguments including a string and the structure of type position; void function that prints the name of the structure and its elements.
-### \textbf{printstructfield(\ldots)}: 
+### printstructfield(...): 
 takes 2 arguments including a string and the structure of type field; void function that prints the name of the structure and its elements.
-### \textbf{solve\_magneticaxis(\ldots)}: 
-takes 5 arguments including field parameters and island center guess; returns the structure type position containing the magnetic axis. \textit{This function has become redundant and may be eliminated}.
-### \textbf{solve\_magneticaxis\_save(\ldots)}: 
-takes 6 arguments including field parameters and island center guess; \textbf{void} function which stores the magnetic axis position and tangent map in a pointer to structures of type position, and the magnetic field and its first and second poloidal derivatives on the magnetic axis in a pointer to structures of type field.
+### solve_magneticaxis(...): 
+takes 5 arguments including field parameters and island center guess; returns the structure type position containing the magnetic axis. _This function has become redundant and may be eliminated_.
+### solve_magneticaxis_save(...): 
+takes 6 arguments including field parameters and island center guess; **void** function which stores the magnetic axis position and tangent map in a pointer to structures of type position, and the magnetic field and its first and second poloidal derivatives on the magnetic axis in a pointer to structures of type field.
 ### \textbf{extsolve\_periodicfieldline(\dots)}: 
 takes 12 arguments including field parameters and a guess for the periodic field line position; returns an \textbf{integer} which is 0 if the periodic field line has been found successfully and 1 otherwise, and assigns several values, containing information about the periodic magnetic field line and the associated island chain, to pointers that are passed to this function. The pointer to structures of type \textbf{ext\_position} contains all the information about the periodic field line (positions, tangent maps, residue, width) at each iterate.
 ### \textbf{solve\_lambda\_circ(\ldots)}: 
