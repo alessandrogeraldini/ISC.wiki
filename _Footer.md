@@ -5,7 +5,8 @@ The **Island Sensitivity Code (ISC)** calculates the island width and Residue, w
 For now there are only two input files:
 
 ## magfieldparams.txt
-this contains the following information:
+This contains the following information:
+
 ### magnetic field _type_
 currently supported types are _Reim_, _heli_ or _coil_
 ### field _periods_
