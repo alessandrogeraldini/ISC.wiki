@@ -1,5 +1,13 @@
 The **Island Sensitivity Code (ISC)** calculates the island width and Residue, which are two different measures of island size, and the gradients of these quantities with respect to any magnetic field parameter. (The residue and its gradient can be calculated for any periodic magnetic field line, even when it is not an O point/island center.) The only thing needed is a magnetic field function, along with first and second spatial derivatives in the poloidal plane, and the magnetic field gradient function, which calculates the gradient of the magnetic field and its first spatial derivative in the poloidal plane with respect to any of the magnetic field parameters.
 
+# Input files
+
+For now there are only two input files:
+
+## magfieldparams.txt
+this contains the following information
+### magnetic field _type_
+
 # Outline of scripts and functions
 
 ## analyze.c
