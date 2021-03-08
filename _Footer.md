@@ -5,8 +5,21 @@ The **Island Sensitivity Code (ISC)** calculates the island width and Residue, w
 For now there are only two input files:
 
 ## magfieldparams.txt
-this contains the following information
+this contains the following information:
 ### magnetic field _type_
+currently supported types are _Reim_, _heli_ or _coil_
+### field _periods_
+an integer corresponding to the number of field periods
+### number of coils _ncoils_
+for _coil_ and _heli_ type this is the number of coils, for Reim this is 1
+### number of "differentiable" parameters _ndiff_
+the number of parameters _per coil segment_ with respect to which differentiation can be carried out (for _coil_ type this is currently 3, for the x, y, and z coordinates, although one could add a fourth one corresponding to current)
+### integer parameters _consts_
+any integer parameters of the magnetic field configuration: for type _coil_ this is a list of integer corresponding to the number of segments per coil
+### double parameters _params_
+any non-integer parameters which are fixed and not allowed to be differentiated with respect to
+### list of differentiable parameters (no name)
+up to 3 dimensional (for coil type each line is x, y, z and current, a group of adjacent lines is a coil, and a space separates different coils)
 
 # Outline of scripts and functions
 
