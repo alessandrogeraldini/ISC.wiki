@@ -21,6 +21,11 @@ any non-integer parameters which are fixed and not allowed to be differentiated 
 ### list of differentiable parameters (no name)
 up to 3 dimensional e.g. for coil type each line is x, y, z and current, a group of adjacent lines is a coil, and a space separates different coils
 
+## fixedpoints.txt
+
+Each line corresponds to a list of (R,Z) coordinates which are a good guess for the magnetic axis and the positions of some different fixed points. For the fixed points that are not the magnetic axis the poloidal and toroidal mode numbers (integers) are also included, so 4 numbers are given. 
+(In the future this could be replaced by just the number L, or perhaps specifying these integers could be avoided by automatically searching for solutions with L = 12 (then checking if L=1,2,3,4 or 6), 11, 10, 9, 8, 7, 5 each time assuming that islands with L>12 are too small to be relevant)
+
 # Outline of scripts and functions
 
 ## analyze.c
