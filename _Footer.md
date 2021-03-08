@@ -19,7 +19,7 @@ any integer parameters of the magnetic field configuration: for type _coil_ this
 ### double parameters _params_
 any non-integer parameters which are fixed and not allowed to be differentiated with respect to
 ### list of differentiable parameters (no name)
-up to 3 dimensional (for coil type each line is x, y, z and current, a group of adjacent lines is a coil, and a space separates different coils)
+up to 3 dimensional e.g. for coil type each line is x, y, z and current, a group of adjacent lines is a coil, and a space separates different coils
 
 # Outline of scripts and functions
 
